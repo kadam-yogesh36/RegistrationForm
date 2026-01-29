@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(120deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-container {
+        width: 380px;
+        background: #fff;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        animation: slideIn 0.8s ease;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 8px rgba(102,126,234,0.5);
+        outline: none;
+    }
+
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        color: white;
+        background: linear-gradient(120deg, #667eea, #764ba2);
+        cursor: pointer;
+        transition: 0.4s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    .extra {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    .extra a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+function validateLogin() {
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let valid = true;
+
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerText = "";
+    }
+
+    if (password === "") {
+        document.getElementById("passError").innerText = "Password is required";
+        valid = false;
+    } else {
+        document.getElementById("passError").innerText = "";
+    }
+
+    if (valid) {
+        alert("Login Successful!");
+        // window.location.href = "dashboard.html"; // future use
+    }
+
+    return false; // demo ke liye
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form onsubmit="return validateLogin()">
+
+        <label>Email</label>
+        <input type="text" id="email" placeholder="Enter email">
+        <span id="emailError" class="error"></span>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <span id="passError" class="error"></span>
+
+        <button type="submit">Login</button>
+
+        <div class="extra">
+            New user? <a href="index.html">Register here</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
